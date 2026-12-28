@@ -1,0 +1,29 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Popup palette positioning</title>
+<link rel="stylesheet" href="../node_modules/jquery-ui/themes/base/theme.css">
+<link rel="stylesheet" href="../css/evol-colorpicker.css">
+<script src="../node_modules/jquery/dist/jquery.js"></script>
+<script src="../node_modules/jquery-ui/ui/version.js"></script>
+<script src="../node_modules/jquery-ui/ui/widget.js"></script>
+<script src="../js/evol-colorpicker.js"></script>
+<div id="field" style="position: absolute; right: 0; top: 10px">
+    <input id="color" style="width: 80px">
+</div>
+<pre id="result"></pre>
+<script>
+    $.fx.off = true;
+    var input = $('#color').colorpicker();
+    input.colorpicker('showPalette');
+    var popup = $('.evo-pop')[0].getBoundingClientRect();
+    if (popup.right > document.documentElement.clientWidth || popup.left < 0) {
+        throw new Error('The rightmost palette should be fully visible');
+    }
+    input.colorpicker('hidePalette');
+    $('#field').css({right: 'auto', left: 10});
+    input.colorpicker('showPalette');
+    if ($('.evo-pop').offset().left !== input.offset().left) {
+        throw new Error('A palette with room should stay aligned to the input');
+    }
+    $('#result').text('Passed');
+</script>

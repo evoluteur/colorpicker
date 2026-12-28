@@ -374,6 +374,13 @@ $.widget( "evol.colorpicker", {
 				var that=this;
 				if(this._isPopup){
 					this._downOrUpPositioning();
+					var viewport = $(window),
+						width = this._palette.outerWidth(),
+						left = viewport.scrollLeft(),
+						right = left + viewport.width();
+					if (this._palette.offset().left + width > right) {
+						this._palette.offset({ left: Math.max(left, right - width) });
+					}
 					$(document.body).on('click.'+that._id, function(evt){
 						if(evt.target!=that.element.get(0)){
 							that.hidePalette();
